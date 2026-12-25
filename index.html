@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>知音研习室 · 音乐基础学习材料</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="知音研习室：一份音乐基础摸底卷，加一节三和弦入门课。先定位，再学习。">
+<style>
+  :root{
+    --paper:#f8f9f5; --ink:#293c32; --green:#2c5747; --green-light:#e9f0e9;
+    --muted:#899287; --line:#e5e9df; --gold:#ad8850;
+    --serif:'Songti SC','STSong','Noto Serif CJK SC',Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--paper); color:var(--ink); font-family:var(--sans);
+    line-height:1.75; min-height:100vh;
+    background-image:radial-gradient(circle at 20% 0%, rgba(44,87,71,.05), transparent 55%),
+                     radial-gradient(circle at 85% 100%, rgba(173,136,80,.06), transparent 50%);
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:56px 24px 72px}
+  .eyebrow{font-size:12px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;margin-bottom:14px}
+  h1{font-family:var(--serif);font-weight:600;font-size:40px;letter-spacing:.04em;line-height:1.3}
+  h1 small{display:block;font-family:var(--sans);font-size:14px;font-weight:400;letter-spacing:.08em;color:var(--muted);margin-top:10px}
+  .lede{margin-top:22px;font-size:16px;color:#3d5348;max-width:60ch}
+  .lede b{color:var(--green);font-weight:600}
+  .rule{height:1px;background:var(--line);margin:36px 0}
+  .cards{display:grid;gap:16px}
+  a.card{
+    display:block;text-decoration:none;color:inherit;background:#fff;
+    border:1px solid var(--line);border-radius:14px;padding:24px 26px;
+    transition:border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+  }
+  a.card:hover{border-color:var(--green);transform:translateY(-1px);box-shadow:0 8px 24px rgba(44,87,71,.08)}
+  .card .no{font-size:12px;letter-spacing:.18em;color:var(--gold);font-weight:600}
+  .card h2{font-family:var(--serif);font-size:23px;font-weight:600;margin:6px 0 8px;letter-spacing:.02em}
+  .card p{font-size:14.5px;color:#4a5f54}
+  .card .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-size:12px;color:var(--green);background:var(--green-light);border-radius:999px;padding:3px 10px}
+  .go{margin-top:16px;font-size:14px;color:var(--green);font-weight:600}
+  .go::after{content:" →";transition:margin .15s ease}
+  a.card:hover .go::after{margin-left:4px}
+  h3{font-family:var(--serif);font-size:17px;font-weight:600;margin-bottom:12px;letter-spacing:.02em}
+  ul{list-style:none;display:grid;gap:8px}
+  li{font-size:14.5px;color:#4a5f54;padding-left:16px;position:relative}
+  li::before{content:"";position:absolute;left:0;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+  .steps{counter-reset:s;display:grid;gap:14px}
+  .step{display:flex;gap:14px;align-items:flex-start}
+  .step i{counter-increment:s;flex:none;width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;
+    font-style:normal;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+  .step i::before{content:counter(s)}
+  .step p{font-size:14.5px;color:#4a5f54}
+  .step b{color:var(--ink);font-weight:600}
+  .dl{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .dl a{display:flex;align-items:center;gap:16px;padding:18px 22px;text-decoration:none;color:inherit;border-top:1px solid var(--line);transition:background .15s ease}
+  .dl a:first-child{border-top:0}
+  .dl a:hover{background:#fafbf8}
+  .dl .ic{flex:none;width:40px;height:40px;border-radius:10px;background:var(--green-light);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;letter-spacing:.04em}
+  .dl .txt{flex:1;min-width:0}
+  .dl .nm{display:block;font-size:15px;font-weight:600;color:var(--ink)}
+  .dl .nm em{font-style:normal;font-weight:400;font-size:12.5px;color:var(--muted);margin-left:8px}
+  .dl .ds{display:block;font-size:13px;color:#5b6f63;margin-top:3px;line-height:1.65}
+  .dl .bt{flex:none;font-size:13px;font-weight:600;color:#fff;background:var(--green);border-radius:999px;padding:7px 16px;white-space:nowrap}
+  .dl a:hover .bt{background:#234a3c}
+  .hint{margin-top:14px;font-size:13px;color:var(--muted);line-height:1.8}
+  .cmd{margin:2px 0 0}
+  code{display:inline-block;max-width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:#eef2ec;color:#2c5747;padding:3px 8px;border-radius:6px;word-break:break-all;overflow-wrap:anywhere}
+  footer{margin-top:40px;font-size:12.5px;color:var(--muted);line-height:1.9}
+  footer a{color:var(--muted)}
+  @media (max-width:520px){
+    .wrap{padding:40px 18px 56px}
+    h1{font-size:31px}
+    a.card{padding:20px}
+    .dl a{flex-wrap:wrap;padding:16px 18px}
+    .dl .bt{width:100%;text-align:center}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="eyebrow">ZHIYIN STUDIO · MUSIC FUNDAMENTALS</div>
+  <h1>知音研习室<small>音乐基础学习材料</small></h1>
+  <p class="lede">先测出你在读谱、节奏、音程、和声与中外音乐史上的实际位置，再用一节可交互的文字课，把<b>「会弹」</b>变成<b>「讲得清」</b>。</p>
+
+  <div class="rule"></div>
+
+  <div class="cards">
+    <a class="card" href="01-assessment.html">
+      <div class="no">01 · 先做</div>
+      <h2>音乐基础摸底</h2>
+      <p>8 个维度共 32 道客观题 + 3 道文字应用题。每题同时记录作答与把握程度，不会的题可直接选「暂时不会」。进度自动保存，可分次完成；完成后可导出答卷，自行决定是否分享给辅导者。</p>
+      <div class="meta">
+        <span class="tag">约 35–45 分钟</span>
+        <span class="tag">可暂停</span>
+        <span class="tag">导出 TXT / JSON</span>
+      </div>
+      <div class="go">开始摸底</div>
+    </a>
+
+    <a class="card" href="02-triads.html">
+      <div class="no">02 · 再学</div>
+      <h2>认识三和弦</h2>
+      <p>基础乐理第 01 课。从 C、Am 这些熟悉的指型出发，讲清根音 / 三音 / 五音、大三和弦与小三和弦、根音与低音的区别、第一转位。7 节互动课配五线谱与键盘示意，读完后 6 题检测并逐题解析。</p>
+      <div class="meta">
+        <span class="tag">约 15 分钟</span>
+        <span class="tag">7 节互动课</span>
+        <span class="tag">6 题检测</span>
+      </div>
+      <div class="go">进入课程</div>
+    </a>
+  </div>
+
+  <div class="rule"></div>
+
+  <h3>下载</h3>
+  <div class="dl">
+    <a href="dsh-plugin-zhiyin-0.1.0.tgz" download="dsh-plugin-zhiyin-0.1.0.tgz">
+      <span class="ic">DSH</span>
+      <span class="txt">
+        <span class="nm">DSH 插件包<em>dsh-plugin-zhiyin-0.1.0.tgz · 1.05 MB</em></span>
+        <span class="ds">DeepSeek Harness 插件格式：随包分发上面两份页面，并注册 zhiyin_guide / zhiyin_open / zhiyin_attribution 三个工具，含使用说明与开源组件报告。</span>
+      </span>
+      <span class="bt">下载</span>
+    </a>
+  </div>
+  <p class="hint">安装插件（Node 24+，PATH 中有 pnpm）：</p>
+  <p class="cmd"><code>dsh plugin --profile web add ./dsh-plugin-zhiyin-0.1.0.tgz</code></p>
+  <p class="cmd"><code>dsh plugin --profile web remove dsh-plugin-zhiyin</code></p>
+
+  <div class="rule"></div>
+
+  <h3>怎么用</h3>
+  <div class="steps">
+    <div class="step"><i></i><p><b>先做 01 摸底</b>，不必复习，按真实状态作答；把握程度照实勾选。</p></div>
+    <div class="step"><i></i><p><b>导出答卷</b>（TXT 或 JSON），按本人意愿保留或分享给辅导者，用于阅卷与定起点。</p></div>
+    <div class="step"><i></i><p><b>再学 02 三和弦</b>，读完 7 节后完成检测，错题可回看对应课节。</p></div>
+  </div>
+
+  <div class="rule"></div>
+
+  <h3>适合谁</h3>
+  <ul>
+    <li>会弹一点钢琴、吉他、尤克里里或声乐，能按几个常用和弦，但说不清为什么的人</li>
+    <li>需要先分级、再决定从哪儿教起的初学者</li>
+    <li>想把零散乐理串成一条线的人</li>
+  </ul>
+
+  <footer>
+    两个页面相互独立，数据只保存在你当前使用的浏览器里，不联网、不注册、不上传；更换设备或清理浏览器数据前请先导出。<br>
+    内容为原创入门讲解与自编练习，依据 Open Music Theory 等公开资料编写，不是院校真题或官方大纲。<br>开源组件与内容来源：<a href="THIRD_PARTY.md">THIRD_PARTY.md</a>。
+  </footer>
+</main>
+
+</body>
+</html>
